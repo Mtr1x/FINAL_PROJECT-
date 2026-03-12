@@ -17,8 +17,8 @@ public class PasswordToggleButton extends JButton {
         
         setText("Show");
         setFont(new Font("Segoe UI", Font.BOLD, 11));
-        setForeground(new Color(0x93B1B5));
-        setBackground(new Color(0x2A5058));
+        setForeground(UiTheme.MUTED);
+        setBackground(UiTheme.FIELD);
         setBorder(new EmptyBorder(0, 10, 0, 10));
         setFocusPainted(false);
         setBorderPainted(false);
@@ -37,9 +37,9 @@ public class PasswordToggleButton extends JButton {
             @Override
             public void mouseExited(MouseEvent e) {
                 if (passwordVisible) {
-                    setForeground(new Color(0x4F7C82));
+                    setForeground(UiTheme.ACCENT);
                 } else {
-                    setForeground(new Color(0x93B1B5));
+                    setForeground(UiTheme.MUTED);
                 }
             }
         });
@@ -50,11 +50,11 @@ public class PasswordToggleButton extends JButton {
         if (passwordVisible) {
             passwordField.setEchoChar((char) 0);
             setText("Hide");
-            setForeground(new Color(0x4F7C82));
+            setForeground(UiTheme.ACCENT);
         } else {
             passwordField.setEchoChar('•');
             setText("Show");
-            setForeground(new Color(0x93B1B5));
+            setForeground(UiTheme.MUTED);
         }
     }
 }

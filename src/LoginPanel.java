@@ -11,6 +11,7 @@ import javax.swing.JPanel;
 import javax.swing.JPasswordField;
 import javax.swing.JTextField;
 import javax.swing.SwingUtilities;
+import javax.swing.Timer;
 import javax.swing.border.EmptyBorder;
 
 public class LoginPanel extends JPanel {
@@ -20,6 +21,7 @@ public class LoginPanel extends JPanel {
     private final JTextField emailField;
     private final JPasswordField passwordField;
     private final JLabel messageLabel;
+    private final StyledButton loginButton;
 
     public LoginPanel(AuthService authService, ScreenRouter router) {
         this.authService = authService;
@@ -71,7 +73,7 @@ public class LoginPanel extends JPanel {
         mainCard.add(leftPanel, BorderLayout.WEST);
 
         RoundedPanel card = new RoundedPanel(0);
-        card.setBackground(new Color(0x1A3F44));
+        card.setBackground(UiTheme.CARD);
         card.setLayout(new GridBagLayout());
         card.setBorder(new EmptyBorder(50, 50, 50, 50));
         card.setPreferredSize(new Dimension(500, 550));
@@ -91,7 +93,7 @@ public class LoginPanel extends JPanel {
         c.gridy = 1;
         c.insets = new Insets(0, 0, 30, 0);
         JLabel subtitle = new JLabel("Log in to your account");
-        subtitle.setForeground(new Color(0x93B1B5));
+        subtitle.setForeground(UiTheme.MUTED);
         subtitle.setFont(UiTheme.SUBTITLE_LARGE);
         card.add(subtitle, c);
 
@@ -129,20 +131,20 @@ public class LoginPanel extends JPanel {
         c.insets = new Insets(0, 0, 16, 0);
         card.add(messageLabel, c);
 
-        StyledButton login = new StyledButton("Log In", 12);
-        login.setBackground(new Color(0x4F7C82));
-        login.setForeground(Color.WHITE);
-        login.setFont(new Font("Segoe UI", Font.BOLD, 15));
-        login.setPreferredSize(new Dimension(10, 48));
-        login.addActionListener(e -> doLogin());
+        loginButton = new StyledButton("Log In", 12);
+        loginButton.setBackground(UiTheme.ACCENT);
+        loginButton.setForeground(Color.WHITE);
+        loginButton.setFont(new Font("Segoe UI", Font.BOLD, 15));
+        loginButton.setPreferredSize(new Dimension(10, 48));
+        loginButton.addActionListener(e -> doLogin());
         c.gridy = 7;
         c.insets = new Insets(0, 0, 16, 0);
-        card.add(login, c);
+        card.add(loginButton, c);
 
         JPanel divider = new JPanel(new FlowLayout(FlowLayout.CENTER, 0, 0));
         divider.setOpaque(false);
         JLabel orLabel = new JLabel("Don't have an account?");
-        orLabel.setForeground(new Color(0x93B1B5));
+        orLabel.setForeground(UiTheme.MUTED);
         orLabel.setFont(UiTheme.FONT);
         divider.add(orLabel);
         c.gridy = 8;
@@ -150,7 +152,7 @@ public class LoginPanel extends JPanel {
         card.add(divider, c);
 
         StyledButton signup = new StyledButton("Create new account", 12);
-        signup.setBackground(new Color(0x2A5058));
+        signup.setBackground(UiTheme.CARD_2);
         signup.setForeground(Color.WHITE);
         signup.setFont(new Font("Segoe UI", Font.BOLD, 15));
         signup.setPreferredSize(new Dimension(10, 48));
@@ -189,17 +191,42 @@ public class LoginPanel extends JPanel {
             return;
         }
 
-        router.showDashboard(email == null ? "" : email.trim());
+        animateAuthButton(loginButton, () -> router.showDashboard(email == null ? "" : email.trim()));
     }
 
     public void reset() {
         clearMessage();
         emailField.setText("");
         passwordField.setText("");
+        loginButton.setEnabled(true);
+        loginButton.setText("Log In");
+        loginButton.setMorphProgress(0f);
         SwingUtilities.invokeLater(emailField::requestFocusInWindow);
     }
 
     private void clearMessage() {
         messageLabel.setText(" ");
+    }
+
+    private void animateAuthButton(StyledButton button, Runnable onComplete) {
+        button.setEnabled(false);
+        button.setText("");
+        final int durationMs = 260;
+        final int frameMs = 16;
+        final long start = System.currentTimeMillis();
+
+        Timer timer = new Timer(frameMs, e -> {
+            long elapsed = System.currentTimeMillis() - start;
+            float progress = Math.min(1f, (float) elapsed / durationMs);
+            button.setMorphProgress(progress);
+
+            if (progress >= 1f) {
+                ((Timer) e.getSource()).stop();
+                if (onComplete != null) {
+                    onComplete.run();
+                }
+            }
+        });
+        timer.start();
     }
 }

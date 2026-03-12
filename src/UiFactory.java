@@ -37,10 +37,10 @@ public final class UiFactory {
     public static JTextField textField() {
         JTextField f = new JTextField();
         f.setFont(UiTheme.FONT);
-        f.setBackground(new Color(0x2A5058));
+        f.setBackground(UiTheme.FIELD);
         f.setForeground(Color.WHITE);
         f.setBorder(new CompoundBorder(
-            BorderFactory.createLineBorder(new Color(0x4F7C82), 1, true),
+            BorderFactory.createLineBorder(UiTheme.BORDER, 1, true),
             new EmptyBorder(12, 14, 12, 14)
         ));
         f.setCaretColor(Color.WHITE);
@@ -50,10 +50,10 @@ public final class UiFactory {
     public static JPasswordField passwordField() {
         JPasswordField f = new JPasswordField();
         f.setFont(UiTheme.FONT);
-        f.setBackground(new Color(0x2A5058));
+        f.setBackground(UiTheme.FIELD);
         f.setForeground(Color.WHITE);
         f.setBorder(new CompoundBorder(
-            BorderFactory.createLineBorder(new Color(0x4F7C82), 1, true),
+            BorderFactory.createLineBorder(UiTheme.BORDER, 1, true),
             new EmptyBorder(12, 14, 12, 14)
         ));
         f.setCaretColor(Color.WHITE);
@@ -85,7 +85,7 @@ public final class UiFactory {
 
     public static StyledButton greenButton(String text) {
         StyledButton b = new StyledButton(text, 14);
-        b.setBackground(new Color(0x06B6D4));
+        b.setBackground(UiTheme.ACCENT_2);
         b.setForeground(Color.WHITE);
         b.setFont(UiTheme.FONT_BOLD);
         b.setPreferredSize(new Dimension(10, 50));

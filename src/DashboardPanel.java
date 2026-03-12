@@ -261,10 +261,4 @@ public class DashboardPanel extends JPanel {
         return item;
     }
 
-    private static String escapeHtml(String s) {
-        if (s == null) {
-            return "";
-        }
-        return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;");
-    }
 }
