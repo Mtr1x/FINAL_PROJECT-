@@ -7,6 +7,9 @@ public final class Database {
     private static final String DEFAULT_URL = "jdbc:mysql://localhost:3306/securevault?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC";
     private static final String DEFAULT_USER = "root";
     private static final String DEFAULT_PASSWORD = "";
+    // Note: Make sure MySQL server is running on localhost:3306
+    // For XAMPP: Start Apache & MySQL services
+    // Database 'securevault' will be created automatically
 
     private static final String URL = envOrDefault("DB_URL", DEFAULT_URL);
     private static final String USER = envOrDefault("DB_USER", DEFAULT_USER);
@@ -27,9 +30,14 @@ public final class Database {
 
         String sql = "CREATE TABLE IF NOT EXISTS users ("
             + "id INT AUTO_INCREMENT PRIMARY KEY, "
-            + "full_name VARCHAR(120) NOT NULL, "
+            + "first_name VARCHAR(60) NOT NULL, "
+            + "last_name VARCHAR(60) NOT NULL, "
+            + "middle_name VARCHAR(60) NULL, "
             + "email VARCHAR(255) NOT NULL UNIQUE, "
             + "password_hash VARCHAR(255) NOT NULL, "
+            + "age INT NULL, "
+            + "address VARCHAR(255) NULL, "
+            + "contact_info VARCHAR(120) NULL, "
             + "created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP"
             + ")";
 
