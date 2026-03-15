@@ -110,8 +110,8 @@ public class SignupPanel extends JPanel {
         RoundedPanel card = new RoundedPanel(0);
         card.setBackground(new Color(0x201D31));
         card.setLayout(new GridBagLayout());
-        card.setBorder(new EmptyBorder(36, 50, 36, 50));
-        card.setPreferredSize(new Dimension(650, 860));
+        card.setBorder(new EmptyBorder(90, 50, 110, 50));
+        card.setPreferredSize(new Dimension(600, 920));
 
         GridBagConstraints c = new GridBagConstraints();
         c.gridx = 0; c.weightx = 1; c.weighty = 0;
@@ -119,7 +119,7 @@ public class SignupPanel extends JPanel {
         c.anchor = GridBagConstraints.NORTH;
 
         // ── Title ─────────────────────────────────────────────────
-        c.gridy = 0; c.gridwidth = 2; c.insets = new Insets(0, 0, 6, 0);
+        c.gridy = 0; c.gridwidth = 2; c.insets = new Insets(15, 0, 5, 0);
         JLabel title = new JLabel("Create Account");
         title.setForeground(new Color(0xF8F6FF));
         title.setFont(UiTheme.TITLE_LARGE);
@@ -172,7 +172,7 @@ public class SignupPanel extends JPanel {
 
         // ── Age | Contact — wrapped in a sub-panel to avoid skewing column weights ──
         c.gridx = 0; c.gridy = 6; c.gridwidth = 2; c.weightx = 1;
-        c.insets = new Insets(0, 0, 14, 0);
+        c.insets = new Insets(0, 0, 10, 0);
 
         JPanel ageContactPanel = new JPanel(new GridBagLayout());
         ageContactPanel.setOpaque(false);
@@ -336,7 +336,7 @@ public class SignupPanel extends JPanel {
 
         // ── Message / Terms / Buttons ─────────────────────────────
         messageLabel = UiFactory.messageLabel();
-        c.gridy = 16; c.insets = new Insets(0, 0, 6, 0);
+        c.gridy = 16; c.insets = new Insets(0, 0, 5, 0);
         card.add(messageLabel, c);
 
         termsCheckBox = new JCheckBox("I agree to the");
@@ -376,7 +376,7 @@ public class SignupPanel extends JPanel {
         orLabel.setForeground(new Color(0x9E96BF));
         orLabel.setFont(UiTheme.FONT);
         divider.add(orLabel);
-        c.gridy = 19; c.insets = new Insets(0, 0, 6, 0);
+        c.gridy = 19; c.insets = new Insets(0, 0, 5, 0);
         card.add(divider, c);
 
         StyledButton back = new StyledButton("Log In", 12);
@@ -385,7 +385,7 @@ public class SignupPanel extends JPanel {
         back.setFont(new Font("Segoe UI", Font.BOLD, 15));
         back.setPreferredSize(new Dimension(10, 42));
         back.addActionListener(e -> { clearMessage(); router.showLogin(); });
-        c.gridy = 20; c.insets = new Insets(0, 0, 0, 0);
+        c.gridy = 20; c.gridwidth = 2; c.fill = GridBagConstraints.HORIZONTAL; c.anchor = GridBagConstraints.CENTER; c.insets = new Insets(5, 0, 20, 0);
         card.add(back, c);
 
         mainCard.add(card, BorderLayout.CENTER);
