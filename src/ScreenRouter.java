@@ -4,4 +4,6 @@ public interface ScreenRouter {
     void showSignup();
 
     void showDashboard(String userDisplay);
+
+    void showDashboard(String userDisplay, String role);
 }

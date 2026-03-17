@@ -19,6 +19,7 @@ public class MainFrame extends JFrame implements ScreenRouter {
     private static final String LOGIN = "login";
     private static final String SIGNUP = "signup";
     private static final String DASHBOARD = "dashboard";
+    private static final String ADMIN = "admin";
 
     private final CardLayout cards;
     private final JPanel root;
@@ -29,6 +30,7 @@ public class MainFrame extends JFrame implements ScreenRouter {
     private final LoginPanel loginPanel;
     private final SignupPanel signupPanel;
     private final DashboardPanel dashboardPanel;
+    private final AdminDashboardPanel adminDashboardPanel;
 
     public MainFrame() {
         super("SecureVault - Authentication");
@@ -43,6 +45,7 @@ public class MainFrame extends JFrame implements ScreenRouter {
         loginPanel = new LoginPanel(authService, this);
         signupPanel = new SignupPanel(authService, this);
         dashboardPanel = new DashboardPanel(this);
+        adminDashboardPanel = new AdminDashboardPanel(this, authService);
 
         cards = new CardLayout();
         root = new JPanel(cards);
@@ -51,6 +54,7 @@ public class MainFrame extends JFrame implements ScreenRouter {
         root.add(loginPanel, LOGIN);
         root.add(signupPanel, SIGNUP);
         root.add(dashboardPanel, DASHBOARD);
+        root.add(adminDashboardPanel, ADMIN);
 
         setContentPane(root);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -98,10 +102,19 @@ public class MainFrame extends JFrame implements ScreenRouter {
 
     @Override
     public void showDashboard(String userDisplay) {
+        showDashboard(userDisplay, "staff");
+    }
+
+    @Override
+    public void showDashboard(String userDisplay, String role) {
         if (transitioning) {
             return;
         }
-        animateFadeTo(DASHBOARD, () -> dashboardPanel.setUserDisplay(userDisplay));
+        if ("admin".equalsIgnoreCase(role)) {
+            animateFadeTo(ADMIN, () -> adminDashboardPanel.setUserDisplay(userDisplay));
+        } else {
+            animateFadeTo(DASHBOARD, () -> dashboardPanel.setUserDisplay(userDisplay));
+        }
     }
 
     private void animateFadeTo(String targetCard, Runnable beforeShow) {
